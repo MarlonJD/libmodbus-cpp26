@@ -1,0 +1,6 @@
+set(CMAKE_SYSTEM_NAME Windows)
+set(CMAKE_SYSTEM_PROCESSOR "x86_64" CACHE STRING "LLVM-MinGW target architecture")
+set(triple "${CMAKE_SYSTEM_PROCESSOR}-w64-mingw32")
+set(CMAKE_CXX_COMPILER "${triple}-clang++")
+set(CMAKE_RC_COMPILER "${triple}-windres")
+set(CMAKE_TRY_COMPILE_PLATFORM_VARIABLES CMAKE_SYSTEM_PROCESSOR)
