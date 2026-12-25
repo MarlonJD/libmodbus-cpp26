@@ -16,3 +16,13 @@ The separate project loaded the installed target with `find_package(modbus CONFI
 An additional local run of the upstream 3.2.0 client and server tests passed over TCP and TCP-PI against the ARM64 DLL. The test harness used Winsock socket types, a Windows timer and measured 5 ms send intervals in place of POSIX sleep calls. The external-IP timeout probe was omitted. Earlier runs showed scheduling variation around the 7 ms byte timeout. This test provides functional evidence only. It makes no real-time latency guarantee.
 
 No COM port was present in the guest. Physical RS-232/RS-485 transfers, RTS behavior on a device, communication with a PLC and native x64 hardware were not tested.
+
+## Modbus Simulator 1.0.0
+
+The simulator adds a tenth CTest case. The full suite passed on the same Windows 11 ARM64 guest in all four configurations (ARM64 and emulated x64, each with shared and static libraries). The ARM64 library-only build also passed with the simulator, examples and tests disabled.
+
+The server test covers simultaneous TCP clients, all four tables, writes, out-of-range access, an unavailable unit, simulated exceptions and silence, a stalled partial request, restart, the log limit and a missing COM port.
+
+Both portable ZIPs were extracted and tested with `tests/simulator-gui.ps1`. The script drove the native application window and launched the bundled console client. It observed the initial value 42 and a manual change to 768. A separate TCP connection then wrote 0x1234 with FC06. Both the editor and a fresh client read showed 4660. The last offset returned 65535. The tests also exercised input validation, changing data, the busy exception, a two-second timeout, restoring demo values and restarting with unit 17.
+
+These results cover local TCP and GUI behavior. Serial communication with a paired or physical COM port and execution on native x64 hardware remain untested.

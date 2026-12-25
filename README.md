@@ -4,7 +4,17 @@ A Windows port of [libmodbus 3.2.0](https://github.com/stephane/libmodbus/tree/v
 
 Use `<modbus/modbus.hpp>` for the move-only C++ interface and `<modbus/modbus.h>` for the low-level functions. Both use the same library.
 
-## Windows binaries
+## Try the Windows simulator
+
+[Download x64](https://github.com/MarlonJD/libmodbus-cpp26/releases/download/simulator-v1.0.0/modbus-simulator-windows-x64.zip) · [Download ARM64](https://github.com/MarlonJD/libmodbus-cpp26/releases/download/simulator-v1.0.0/modbus-simulator-windows-arm64.zip) · [Release and checksums](https://github.com/MarlonJD/libmodbus-cpp26/releases/tag/simulator-v1.0.0)
+
+Extract the ZIP, open `modbus-simulator.exe` and click **Run client**. The bundled `modbus-read.exe` connects over TCP to `127.0.0.1:1502`, unit 1, and reads `Holding register 0 = 42`. Change **Value**, click **Set value** and run the client again. Use **Busy** or **No reply** to test errors and timeouts.
+
+![Windows simulator reading a holding register after another client wrote 0x1234](simulator/preview.png)
+
+See the [simulator guide](simulator/README.md) for the four data tables, automatic updates, addressing, TCP and serial RTU setup.
+
+## Windows library binaries
 
 [Download the Windows x64 and ARM64 package](https://github.com/MarlonJD/libmodbus-cpp26/raw/refs/heads/main/dist/libmodbus-cpp26-windows-3.2.0.zip) ([SHA-256](SHA256SUMS.txt)). The ZIP contains the source, headers, shared and static libraries, example programs and CMake packages. Its own checksum file covers the extracted files.
 
@@ -26,6 +36,16 @@ cmake --install build/windows-x64 --prefix out/windows-x64
 Use `windows-arm64` throughout for ARM64. Each preset selects Ninja, the LLVM-MinGW toolchain, Release mode and a separate build directory. The compiler uses `-std=c++26`. Only run the tests where the target executable can run.
 
 For a single command, run `.\build.cmd windows-x64` or `.\build.cmd windows-arm64`. It configures, builds and tests. It uses a project-local `.tools\bin` when present. Tool binaries are excluded from the source archive.
+
+Top-level builds include `modbus-simulator.exe` and its command-line client. Set `-DMODBUS_BUILD_SIMULATOR=OFF` to omit the GUI. Both application targets default to off when the library is a subdirectory.
+
+To exercise the GUI and the real client after building, leave TCP port 1502 free and run the following command.
+
+```powershell
+.\tests\simulator-gui.ps1 -BinDir .\build\windows-x64
+```
+
+On Windows 11 ARM64 with x64 emulation, `.\simulator\package.ps1` builds and tests both shared presets, creates portable ZIPs in `out\simulator`, tests the extracted applications and writes their SHA-256 checksums.
 
 For a static library, use a separate build directory.
 

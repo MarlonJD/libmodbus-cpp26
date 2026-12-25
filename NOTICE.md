@@ -7,3 +7,5 @@ The original protocol, headers and data routines are copyright Stéphane Raimbau
 Changes made on 2026-12-25 and 2026-12-26 include porting all four translation units to C++26, replacing the platform backends with Winsock and Win32 serial I/O, changing socket types to pointer width, adapting frame parsing and timeout recovery, and adding a C++ interface, CMake presets, tests and an example. The version functions identify the upstream base.
 
 The binary package also includes the LLVM license in LICENSE-LLVM.TXT for the linked LLVM runtime components.
+
+The Windows Modbus Simulator, added on 2026-12-26, is a separate application in this project. It uses the port for Modbus TCP and RTU. The simulator source is distributed under the same LGPL-2.1-or-later terms.
